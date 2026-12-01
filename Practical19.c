@@ -1,26 +1,23 @@
 #include <stdio.h>
 int main()
 {
-    int a[100], n, i, k = 0;
+    int n, i, j, count;
 
     scanf("%d", &n);
 
-    for(i = 0; i < n; i++)
-        scanf("%d", &a[i]);
-
-    for(i = 0; i < n; i++)
+    for(i = 1; i <= n; i++)
     {
-        if(i == 0 || a[i] != a[i-1])
+        count = 0;
+
+        for(j = 1; j <= i; j++)
         {
-            a[k] = a[i];
-            k++;
+            if(i % j == 0)
+                count++;
         }
+
+        if(count % 2 != 0)
+            printf("%d ", i);
     }
-
-    printf("%d\n", k);
-
-    for(i = 0; i < k; i++)
-        printf("%d ", a[i]);
 
     return 0;
 }
